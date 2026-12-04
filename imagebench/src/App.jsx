@@ -110,9 +110,26 @@ export default function App() {
         </Routes>
       </main>
       <footer className="site-footer">
-        <div className="footer-top"><Link to="/" className="logo"><span className="logo-mark">i</span><span>imagebench</span></Link><p>Small tools for better images.</p><div className="footer-links"><Link to="/about">About</Link><Link to="/privacy">Privacy</Link></div></div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Imagebench. All rights reserved.</span><span>Made for the images you work with.</span></div>
-      </footer>
+  <div className="footer-top">
+    <Link to="/" className="logo">
+      <span className="logo-mark">i</span>
+      <span>imagebench</span>
+    </Link>
+
+    <p>Small tools for better images.</p>
+
+    <div className="footer-links">
+      <Link to="/about">About</Link>
+      <Link to="/privacy">Privacy</Link>
+      <a href="mailto:ryanrchirayil@gmail.com">Contact</a>
+    </div>
+  </div>
+
+  <div className="footer-bottom">
+    <span>© {new Date().getFullYear()} Imagebench. All rights reserved.</span>
+    <span>Made for the images you work with.</span>
+  </div>
+</footer>
     </div>
   )
 }
