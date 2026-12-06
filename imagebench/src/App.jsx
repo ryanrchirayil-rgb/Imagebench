@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { TOOLS } from './tools'
 import ToolPage from './ToolPage'
@@ -130,6 +131,7 @@ export default function App() {
     <span>Made for the images you work with.</span>
   </div>
 </footer>
+<Analytics />
     </div>
   )
 }
