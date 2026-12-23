@@ -1,137 +1,82 @@
 import { useEffect } from 'react'
-import { Analytics } from '@vercel/analytics/react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { TOOLS } from './tools'
 import ToolPage from './ToolPage'
+import GuidePage, { GUIDES } from './GuidePage'
 
-const toolIcons = {
-  compress: '▤', resize: '↗', png2jpg: 'PNG', jpg2png: 'JPG', crop: '⌗', webp: 'W', dims: '↔',
-}
+const toolIcons = { compress: '▤', resize: '↗', png2jpg: 'PNG', jpg2png: 'JPG', crop: '⌗', webp: 'W', dims: '↔' }
 
 function Home() {
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow"><span className="eyebrow-dot" /> FREE ONLINE IMAGE TOOLS</span>
-          <h1>Your images.<br /><span>Perfected.</span></h1>
-          <p className="hero-lead">Everything you need to compress, resize, crop and convert images — in one simple place.</p>
-          <div className="hero-actions">
-            <Link className="btn" to="/compress-image">Explore image tools <span aria-hidden="true">↗</span></Link>
-            <span className="hero-note"><span className="privacy-check">✓</span> No uploads. No account. No fuss.</span>
-          </div>
-        </div>
-        <div className="hero-art" aria-label="Imagebench image tools illustration">
-          <div className="art-glow" />
-          <div className="art-window">
-            <div className="art-window-top"><span /><span /><span /><b>imagebench / workspace</b></div>
-            <div className="art-preview">
-              <div className="art-sun" />
-              <div className="art-mountain mountain-back" />
-              <div className="art-mountain mountain-front" />
-              <div className="art-caption">YOUR NEXT GREAT IMAGE</div>
-            </div>
-            <div className="art-controls"><span className="art-control-icon">✦</span><div><b>Image ready</b><small>Choose a tool to get started</small></div><span className="art-ready">READY</span></div>
-          </div>
-          <div className="float-chip chip-compress"><span>▤</span> Compress</div>
-          <div className="float-chip chip-format"><span>↔</span> Convert</div>
-        </div>
-      </section>
+  return <>
+    <section className="hero">
+      <div className="hero-copy">
+        <span className="eyebrow"><span className="eyebrow-dot" /> FREE ONLINE IMAGE TOOLS</span>
+        <h1>Your images.<br /><span>Perfected.</span></h1>
+        <p className="hero-lead">Prepare images for websites, documents and everyday projects with practical browser-based tools. Compress, resize, crop, convert formats and inspect image dimensions.</p>
+        <div className="hero-actions"><Link className="btn" to="/compress-image">Explore image tools <span aria-hidden="true">↗</span></Link><span className="hero-note"><span className="privacy-check">✓</span> No account required</span></div>
+      </div>
+      <div className="hero-art" aria-label="Illustration of an image editing workspace"><div className="art-glow" /><div className="art-window"><div className="art-window-top"><span /><span /><span /><b>imagebench / workspace</b></div><div className="art-preview"><div className="art-sun" /><div className="art-mountain mountain-back" /><div className="art-mountain mountain-front" /><div className="art-caption">YOUR NEXT GREAT IMAGE</div></div><div className="art-controls"><span className="art-control-icon">✦</span><div><b>Image ready</b><small>Choose a tool to get started</small></div><span className="art-ready">READY</span></div></div><div className="float-chip chip-compress"><span>▤</span> Compress</div><div className="float-chip chip-format"><span>↔</span> Convert</div></div>
+    </section>
 
-      <section className="tools-section" id="tools">
-        <div className="section-heading">
-          <div><span className="eyebrow">THE TOOLKIT</span><h2>Everything you need.<br /><span>Nothing you don't.</span></h2></div>
-          <p>Pick a tool, add your image and get the result in moments. It's that straightforward.</p>
-        </div>
-        <ul className="cards">
-          {TOOLS.map((t, index) => (
-            <li key={t.id}>
-              <Link to={'/' + t.slug} className="tool-card">
-                <div className={`tool-icon icon-${t.id}`}><span>{toolIcons[t.id]}</span></div>
-                <div className="tool-card-copy"><b>{t.name}</b><span>{t.blurb}</span></div>
-                <span className="card-arrow" aria-hidden="true">↗</span>
-                <span className="card-index">0{index + 1}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section className="tools-section" id="tools"><div className="section-heading"><div><span className="eyebrow">THE TOOLKIT</span><h2>Everyday image tasks.<br /><span>Made straightforward.</span></h2></div><p>Choose a tool to see what it does, learn about its settings and process an image on your device.</p></div>
+      <ul className="cards">{TOOLS.map((t, i) => <li key={t.id}><Link to={'/' + t.slug} className="tool-card"><div className={`tool-icon icon-${t.id}`}><span>{toolIcons[t.id]}</span></div><div className="tool-card-copy"><b>{t.name}</b><span>{t.blurb}</span></div><span className="card-arrow" aria-hidden="true">↗</span><span className="card-index">0{i + 1}</span></Link></li>)}</ul>
+    </section>
 
-      <section className="trust-section">
-        <div className="trust-intro"><span className="eyebrow">MADE TO BE SIMPLE</span><h2>Good tools.<br /><span>Peace of mind.</span></h2><p>Imagebench keeps the process straightforward, from the first click to your finished download.</p></div>
-        <div className="trust-grid">
-          <article className="trust-card"><div className="trust-icon">⚡</div><h3>Quick by design</h3><p>Simple controls help you get the result you need without a complicated editor.</p></article>
-          <article className="trust-card"><div className="trust-icon">⌂</div><h3>Private processing</h3><p>Your selected image is processed in your browser. It isn't sent to an Imagebench server.</p></article>
-          <article className="trust-card"><div className="trust-icon">♡</div><h3>Free to use</h3><p>Open a tool and get started. No account or subscription is required.</p></article>
-        </div>
-      </section>
+    <section className="editorial-section"><div className="section-heading"><div><span className="eyebrow">LEARN THE BASICS</span><h2>Helpful image guides.</h2></div><p>Understand formats, dimensions and common image preparation choices before you edit.</p></div><div className="guide-cards">{GUIDES.slice(0, 4).map(g => <Link className="guide-card" key={g.slug} to={'/guides/' + g.slug}><span className="guide-label">IMAGE GUIDE</span><h3>{g.title}</h3><p>{g.summary}</p><span className="guide-read">Read guide ↗</span></Link>)}</div><Link className="text-link" to="/guides">Browse all image guides →</Link></section>
 
-      <section className="faq-section">
-        <div className="section-heading faq-heading"><div><span className="eyebrow">A FEW QUICK ANSWERS</span><h2>Good to <span>know.</span></h2></div><p>Still curious? Here's what people often want to know before getting started.</p></div>
-        <div className="faq-list">
-          <details><summary>Do I need to create an account? <span>+</span></summary><p>No. You can use the available Imagebench tools without creating an account or signing in.</p></details>
-          <details><summary>Are my images uploaded anywhere? <span>+</span></summary><p>Image processing happens locally in your browser. Your selected image is not uploaded to an Imagebench server.</p></details>
-          <details><summary>Which image formats are supported? <span>+</span></summary><p>The tools work with common browser-supported image formats. Available output formats depend on the tool you choose and your browser.</p></details>
-          <details><summary>Will compressing an image always make it smaller? <span>+</span></summary><p>Not always. The result depends on the original format, image content, quality setting and chosen output format.</p></details>
-        </div>
-      </section>
-    </>
-  )
+    <section className="trust-section"><div className="trust-intro"><span className="eyebrow">MADE TO BE SIMPLE</span><h2>Useful tools.<br /><span>Clear choices.</span></h2><p>Imagebench explains the available settings and lets you preview the result before downloading it.</p></div><div className="trust-grid"><article className="trust-card"><div className="trust-icon">⚡</div><h3>Focused controls</h3><p>Each tool presents settings related to the task, with straightforward descriptions and a downloadable result.</p></article><article className="trust-card"><div className="trust-icon">⌂</div><h3>Local processing</h3><p>The selected image is processed in your browser. Imagebench's image tools do not send the selected image to an Imagebench upload server.</p></article><article className="trust-card"><div className="trust-icon">♡</div><h3>No account needed</h3><p>You can use the image tools without creating an account or subscribing to a plan.</p></article></div></section>
+
+    <section className="faq-section"><div className="section-heading faq-heading"><div><span className="eyebrow">A FEW QUICK ANSWERS</span><h2>Good to <span>know.</span></h2></div><p>Some details about supported formats, privacy and the results you can expect.</p></div><div className="faq-list">
+      <details><summary>Do I need to create an account? <span>+</span></summary><p>No. The image tools can be used without an account or sign-in.</p></details>
+      <details><summary>Are my images uploaded anywhere? <span>+</span></summary><p>The image-processing operations in this project run in your browser. The selected image is not uploaded to an Imagebench server. Your browser and any third-party services you choose to use may handle other website data as described in the Privacy Policy.</p></details>
+      <details><summary>Which image formats are supported? <span>+</span></summary><p>The tools accept common browser-readable image formats. Output options include JPG, PNG and WebP, although actual browser encoding support can vary.</p></details>
+      <details><summary>Will compressing an image always make it smaller? <span>+</span></summary><p>No. The result depends on the source format, image content, quality setting and output format. PNG can be larger than JPG or WebP for photographs.</p></details>
+      <details><summary>Does converting JPG to PNG restore lost detail? <span>+</span></summary><p>No. PNG can preserve the pixels it receives, but it cannot restore detail that was discarded when the original JPG was compressed.</p></details>
+      <details><summary>Can I use Imagebench on a phone? <span>+</span></summary><p>Yes. The layout adapts to smaller screens. Processing very large images can still depend on the memory and capabilities of your device and browser.</p></details>
+    </div></section>
+  </>
 }
 
-const Page = ({ title, eyebrow, children }) => (
-  <section className="text-page"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><div className="text-page-body">{children}</div></section>
-)
+const Page = ({ eyebrow, title, children }) => <section className="text-page"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><div className="text-page-body">{children}</div></section>
+
+function GuidesIndex() { return <Page eyebrow="IMAGEBENCH LEARNING CENTRE" title="Image guides and practical tips."><p>These guides explain common image tasks, the choices available in Imagebench and the trade-offs to consider when preparing images for different uses.</p><div className="guide-index">{GUIDES.map(g => <Link key={g.slug} to={'/guides/' + g.slug}><b>{g.title}</b><span>{g.summary}</span><small>Read guide →</small></Link>)}</div></Page> }
+function NotFound() { return <Page eyebrow="PAGE NOT FOUND" title="We couldn't find that page."><p>The address may be incorrect or the page may have moved. You can return to the <Link to="/">Imagebench home page</Link> or browse the <Link to="/guides">image guides</Link>.</p></Page> }
 
 export default function App() {
   const location = useLocation()
   useEffect(() => {
-    const tool = TOOLS.find((item) => `/${item.slug}` === location.pathname)
-    const page = location.pathname === '/about' ? 'About' : location.pathname === '/privacy' ? 'Privacy' : ''
-    document.title = tool ? `${tool.name} — Imagebench` : page ? `${page} — Imagebench` : 'Imagebench — Free Online Image Tools'
+    const tool = TOOLS.find(t => `/${t.slug}` === location.pathname)
+    const guide = location.pathname.startsWith('/guides/') ? GUIDES.find(g => `/guides/${g.slug}` === location.pathname) : null
+    const titles = { '/': 'Free Online Image Tools', '/about': 'About Imagebench', '/privacy': 'Privacy Policy', '/terms': 'Terms of Use', '/contact': 'Contact Imagebench', '/guides': 'Image Guides' }
+    document.title = `${tool?.name || guide?.title || titles[location.pathname] || 'Page Not Found'} — Imagebench`
+    const descriptions = {
+      '/': 'Free browser-based tools to compress, resize, crop, convert and inspect images. Learn about image formats and dimensions with practical guides.',
+      '/about': 'Learn what Imagebench offers, how its browser-based image tools work and what the website is designed to do.',
+      '/privacy': 'Read how Imagebench handles image files, website data, contact messages and third-party advertising services.',
+      '/terms': 'Review the terms and limitations that apply when using Imagebench image tools and website content.',
+      '/contact': 'Contact Imagebench with questions, feedback or reports about the website.'
+    }
+    let meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute('content', guide?.summary || descriptions[location.pathname] || `${tool?.name || 'Imagebench'}: learn how the tool works, review its settings and process an image in your browser.`)
+    const canonical = document.querySelector('link[rel="canonical"]')
+    if (canonical) canonical.setAttribute('href', `https://imagebench.vercel.app${location.pathname}`)
+    const ogUrl = document.querySelector('meta[property="og:url"]')
+    if (ogUrl) ogUrl.setAttribute('content', `https://imagebench.vercel.app${location.pathname}`)
+    const ogTitle = document.querySelector('meta[property="og:title"]')
+    if (ogTitle) ogTitle.setAttribute('content', `${tool?.name || guide?.title || titles[location.pathname] || 'Imagebench'} — Imagebench`)
+    window.scrollTo(0, 0)
   }, [location.pathname])
 
-  return (
-    <div className="site-shell">
-      <header className="site-header">
-        <Link to="/" className="logo" aria-label="Imagebench home"><span className="logo-mark">i</span><span>imagebench</span></Link>
-        <nav aria-label="Main navigation">
-          <NavLink to="/" end>Home</NavLink>
-          <a href="/#tools">All tools</a>
-          <NavLink to="/about">About</NavLink>
-        </nav>
-        <Link to="/compress-image" className="header-cta">Get started <span>↗</span></Link>
-      </header>
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/privacy" element={<Page eyebrow="YOUR PRIVACY" title="Privacy, made simple."><p>Imagebench is designed to process selected images directly in your browser. The image-processing tools in this project do not upload your selected image to an Imagebench server.</p><p>Your browser may store ordinary site data needed to load and operate the website. If advertising, analytics or other third-party services are added in the future, this policy should be updated to explain what those services collect and how they work.</p><p>For questions about this website, use the contact information provided in the footer.</p></Page>} />
-          <Route path="/about" element={<Page eyebrow="ABOUT IMAGEBENCH" title="A little less hassle."><p>Imagebench brings a handy collection of everyday image tools together in one clean, easy-to-use website.</p><p>Whether you need to make an image smaller, change its dimensions, crop it or convert its format, choose a tool and follow the simple controls.</p><p>Image processing happens in your browser, so your selected images stay on your device.</p></Page>} />
-          <Route path="/:slug" element={<ToolPage />} />
-        </Routes>
-      </main>
-      <footer className="site-footer">
-  <div className="footer-top">
-    <Link to="/" className="logo">
-      <span className="logo-mark">i</span>
-      <span>imagebench</span>
-    </Link>
-
-    <p>Small tools for better images.</p>
-
-    <div className="footer-links">
-      <Link to="/about">About</Link>
-      <Link to="/privacy">Privacy</Link>
-      <a href="mailto:ryanrchirayil@gmail.com">Contact</a>
-    </div>
+  return <div className="site-shell">
+    <header className="site-header"><Link to="/" className="logo" aria-label="Imagebench home"><span className="logo-mark">i</span><span>imagebench</span></Link><nav aria-label="Main navigation"><NavLink to="/" end>Home</NavLink><a href="/#tools">All tools</a><NavLink to="/guides">Guides</NavLink><NavLink to="/about">About</NavLink></nav><Link to="/compress-image" className="header-cta">Get started <span>↗</span></Link></header>
+    <main><Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<Page eyebrow="ABOUT IMAGEBENCH" title="A little less hassle."><p>Imagebench is a small collection of browser-based tools for common image preparation tasks. It brings image compression, resizing, cropping, format conversion and image dimension checking together in one place.</p><h2>What the tools are for</h2><p>Use the compressor when you want to reduce an image's file size, the resizer when you need specific pixel dimensions, and the cropper when you want to keep only part of an image. The conversion tools create JPG, PNG or WebP versions where supported. The dimension checker displays useful file and image details.</p><h2>How image processing works</h2><p>The image operations are performed locally in your browser using browser image and canvas features. Imagebench does not upload the selected image to an Imagebench image-processing server. Your browser's available memory and format support can affect the result.</p><h2>Our approach</h2><p>We aim to keep the interface understandable, explain important trade-offs and provide a preview before a processed image is downloaded. See the <Link to="/guides">image guides</Link> for additional explanations.</p></Page>} />
+      <Route path="/privacy" element={<Page eyebrow="YOUR PRIVACY" title="Privacy Policy."><p><strong>Last updated: 23 December 2026</strong></p><p>This policy explains how the Imagebench website handles information when you visit and use its tools.</p><h2>Images you select</h2><p>Imagebench's image-processing tools use browser features to read and process the image you select on your device. The selected image is not sent to an Imagebench image-upload or processing server by these tools. The image may remain available to the browser tab while you use the tool. You can close the page to end that session.</p><h2>Information handled by the website</h2><p>Your browser necessarily requests website files and may provide technical information to the hosting provider, such as an IP address, browser type, requested URL and request time, as part of delivering and protecting the website. The website may also use essential browser storage or similar technologies for basic operation. Do not upload or enter information you do not want processed by your own device or browser.</p><h2>Advertising and third-party services</h2><p>If advertising services such as Google AdSense are enabled, Google and its partners may use cookies or similar technologies to serve, measure and personalize ads, subject to your settings, applicable consent requirements and their own policies. Third-party services operate under their own privacy terms. This policy should be updated if additional analytics, embedded content, or other third-party services are introduced.</p><p>For information about Google's use of data when partner sites use its services, review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">Google's partner site policy</a>. You can manage Google's ad personalization settings through <a href="https://myadcenter.google.com/" target="_blank" rel="noreferrer">My Ad Center</a>, where available.</p><h2>Children and personal information</h2><p>Imagebench is a general-purpose utility website and does not intentionally ask visitors to submit sensitive personal information. Please do not send confidential files or personal information through a contact message.</p><h2>Policy changes</h2><p>This policy may be updated when website features or third-party services change. The date at the top indicates the latest revision.</p><h2>Contact</h2><p>For privacy questions, visit the <Link to="/contact">Contact page</Link>.</p></Page>} />
+      <Route path="/terms" element={<Page eyebrow="WEBSITE INFORMATION" title="Terms of Use."><p><strong>Last updated: 23 December 2026</strong></p><p>By accessing Imagebench, you agree to use the website lawfully and responsibly. If you do not agree with these terms, please stop using the website.</p><h2>Use of the tools</h2><p>Imagebench provides browser-based image utilities for general informational and personal or professional workflows. You are responsible for ensuring that you have the rights and permissions needed to use any image you select. Do not use the website to process content unlawfully or infringe another person's rights.</p><h2>Results and limitations</h2><p>Image processing depends on browser support, device resources, source files and selected settings. Results may differ between browsers and devices. Imagebench does not guarantee a particular file size, image quality, compatibility, or fitness for a specific purpose. Keep a separate copy of important original files.</p><h2>Availability</h2><p>The website is provided on an as-available basis. Features may be changed, interrupted or removed. We may update these terms as the website develops.</p><h2>Third-party services and links</h2><p>The website may link to third-party websites or use third-party services. Those services are operated independently and are subject to their own terms and policies. A link does not mean Imagebench endorses every statement or service on the linked website.</p><h2>Limitation</h2><p>To the extent permitted by applicable law, Imagebench is not responsible for loss arising from reliance on an output, interruption of the website, or loss of an original file. Always retain backups of important images.</p><h2>Contact</h2><p>Questions about these terms can be sent through the <Link to="/contact">Contact page</Link>.</p></Page>} />
+      <Route path="/contact" element={<Page eyebrow="GET IN TOUCH" title="Contact Imagebench."><p>Have a question about a tool, found a problem, or want to share feedback? Send a message using the email address below.</p><div className="contact-panel"><b>Email</b><a href="mailto:ryanrchirayil@gmail.com">ryanrchirayil@gmail.com</a><span>When reporting a technical issue, include the tool name, your browser and a short description of what happened. Do not attach private or sensitive images.</span></div><p>Imagebench is a small independent project. A response may not be immediate.</p></Page>} />
+      <Route path="/guides" element={<GuidesIndex />} /><Route path="/guides/:slug" element={<GuidePage />} /><Route path="/:slug" element={<ToolPage />} /><Route path="*" element={<NotFound />} />
+    </Routes></main>
+    <footer className="site-footer"><div className="footer-top"><Link to="/" className="logo"><span className="logo-mark">i</span><span>imagebench</span></Link><p>Practical tools for everyday image tasks.</p><div className="footer-links"><Link to="/about">About</Link><Link to="/guides">Guides</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/contact">Contact</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Imagebench. All rights reserved.</span><span>Images are processed in your browser.</span></div></footer>
   </div>
-
-  <div className="footer-bottom">
-    <span>© {new Date().getFullYear()} Imagebench. All rights reserved.</span>
-    <span>Made for the images you work with.</span>
-  </div>
-</footer>
-<Analytics />
-    </div>
-  )
 }

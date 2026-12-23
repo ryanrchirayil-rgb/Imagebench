@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://imagebench.vercel.app/</loc>
-  </url>
+  <url><loc>https://imagebench.vercel.app/</loc></url>
+  <url><loc>https://imagebench.vercel.app/about</loc></url>
+  <url><loc>https://imagebench.vercel.app/privacy</loc></url>
+  <url><loc>https://imagebench.vercel.app/terms</loc></url>
+  <url><loc>https://imagebench.vercel.app/contact</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides</loc></url>
+  <url><loc>https://imagebench.vercel.app/compress-image</loc></url>
+  <url><loc>https://imagebench.vercel.app/resize-image</loc></url>
+  <url><loc>https://imagebench.vercel.app/png-to-jpg</loc></url>
+  <url><loc>https://imagebench.vercel.app/jpg-to-png</loc></url>
+  <url><loc>https://imagebench.vercel.app/crop-image</loc></url>
+  <url><loc>https://imagebench.vercel.app/image-to-webp</loc></url>
+  <url><loc>https://imagebench.vercel.app/image-dimensions</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/reduce-image-file-size</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/resize-image-dimensions</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/choose-image-format</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/crop-image-guide</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/image-dimensions-explained</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/prepare-images-for-web</loc></url>
+  <url><loc>https://imagebench.vercel.app/guides/browser-image-processing</loc></url>
 </urlset>

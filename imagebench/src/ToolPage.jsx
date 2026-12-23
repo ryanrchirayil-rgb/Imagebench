@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import { TOOLS, EXT, kb, gcd, run } from './tools'
 
@@ -25,29 +25,46 @@ function Tool({ tool }) {
   const [url, setUrl] = useState(null)
   const [res, setRes] = useState(null)
   const [err, setErr] = useState('')
+  const [notice, setNotice] = useState('')
   const [over, setOver] = useState(false)
   const [o, setO] = useState({ q: 80, tk: '', fm: 'image/jpeg', w: 0, h: 0, lock: true, x: 0, y: 0, cw: 0, ch: 0 })
   const imgRef = useRef(null)
   const inputRef = useRef(null)
   const drag = useRef(null)
+  const objectUrls = useRef(new Set())
+  const revokeUrl = (value) => { if (value) { URL.revokeObjectURL(value); objectUrls.current.delete(value) } }
   const set = (p) => setO((s) => ({ ...s, ...p }))
+
+  useEffect(() => () => { objectUrls.current.forEach((value) => URL.revokeObjectURL(value)); objectUrls.current.clear() }, [])
   const has = (k) => tool.ui.includes(k)
 
 
   function load(f) {
-    if (!f || !f.type.startsWith('image/')) return
+    if (!f) return
+    setNotice('')
+    setErr('')
+    if (!f.type.startsWith('image/')) { setErr('Choose a supported image file.'); return }
+    if (f.size > 25 * 1024 * 1024) { setErr('This image is larger than 25 MB. Try a smaller file.'); return }
     const u = URL.createObjectURL(f)
+    objectUrls.current.add(u)
     const i = new Image()
     i.onload = () => {
-      setFile(f); setImg(i); setUrl(u); setRes(null); setErr('')
+      if (!i.naturalWidth || !i.naturalHeight || i.naturalWidth * i.naturalHeight > 100e6) {
+        revokeUrl(u)
+        setErr('This image is too large to process reliably in a browser. Try an image under 100 megapixels.')
+        return
+      }
+      setUrl((old) => { if (old) revokeUrl(old); return u })
+      setRes((old) => { if (old?.url) revokeUrl(old.url); return null })
+      setFile(f); setImg(i); setErr('')
       const same = EXT[f.type] ? f.type : 'image/jpeg'
-      set({
-        w: i.naturalWidth, h: i.naturalHeight, x: 0, y: 0, cw: i.naturalWidth, ch: i.naturalHeight,
-        fm: tool.id === 'compress' && same === 'image/png' ? 'image/webp' : same,
-      })
+      set({ w: i.naturalWidth, h: i.naturalHeight, x: 0, y: 0, cw: i.naturalWidth, ch: i.naturalHeight,
+        fm: tool.id === 'compress' && same === 'image/png' ? 'image/webp' : same })
     }
+    i.onerror = () => { revokeUrl(u); setErr('The browser could not read this image. Try a different file format.') }
     i.src = u
   }
+
 
   const ratio = img ? img.naturalWidth / img.naturalHeight : 1
   const onW = (v) => set(o.lock && v ? { w: v, h: Math.round(v / ratio) } : { w: v })
@@ -59,8 +76,9 @@ function Tool({ tool }) {
     try {
       const r = await run(img, file, tool, o)
       setErr(r.err || '')
-      setRes(r.blob ? r : null)
-    } catch (e) { setErr(e.message) }
+      if (r.url) objectUrls.current.add(r.url)
+      setRes((old) => { if (old?.url) revokeUrl(old.url); return r.blob ? r : null })
+    } catch { setErr('The image could not be processed. Try a smaller image or a different output format.') }
   }
 
   // drag-to-crop
@@ -91,7 +109,8 @@ function Tool({ tool }) {
     <section className="tool-page">
       <span className="eyebrow">IMAGE TOOLKIT</span>
       <h1>{tool.name}</h1>
-      <p className="sub">{tool.blurb}. Your image stays on your device – nothing is uploaded.</p>
+      <p className="sub">{tool.blurb}. Select an image to use the controls below. Image processing takes place in your browser; your selected image is not uploaded to an Imagebench server.</p>
+      {err && !img && <p className="err" role="alert">{err}</p>}
 
       {!img ? (
         <div
@@ -104,7 +123,7 @@ function Tool({ tool }) {
           onDrop={(e) => { e.preventDefault(); setOver(false); load(e.dataTransfer.files[0]) }}
         >
           <b>Drop an image here</b> or tap to choose one
-          <input ref={inputRef} type="file" accept="image/*" hidden onChange={(e) => load(e.target.files[0])} />
+          <input ref={inputRef} type="file" accept="image/*" hidden onChange={(e) => { load(e.target.files[0]); e.target.value = '' }} />
         </div>
       ) : (
         <div className="grid">
@@ -116,7 +135,7 @@ function Tool({ tool }) {
                 <div className="sel" style={{ left: o.x * k, top: o.y * k, width: o.cw * k, height: o.ch * k }} />
               )}
             </div>
-            <p><button className="btn alt" onClick={() => { setImg(null); setRes(null) }}>Choose another image</button></p>
+            <p><button className="btn alt" onClick={() => { setImg(null); setFile(null); setRes((old) => { if (old?.url) revokeUrl(old.url); return null }); setErr(''); setNotice('Choose another image to begin a new session.'); if (url) revokeUrl(url); setUrl(null) }}>Choose another image</button></p>
           </div>
 
           <div>
@@ -170,6 +189,8 @@ function Tool({ tool }) {
         </div>
       )}
 
+      {notice && <p className="hint" role="status">{notice}</p>}
+
       {res && (
         <div className="result">
           <h2>Result</h2>
@@ -186,6 +207,7 @@ function Tool({ tool }) {
         <h2>{guide[0]}</h2>
         <p>{guide[1]}</p>
         <p>{guide[2]}</p>
+        <p>For a more detailed explanation, browse the <a href="/guides">Imagebench image guides</a>. Keep a copy of your original image until you have checked the exported result.</p>
       </article>
     </section>
   )
